@@ -2,12 +2,12 @@ export default function Methodology() {
   return (
     <div className="max-w-3xl">
       <h1 className="text-2xl font-bold mb-2">Methodology — the Exitability Engine</h1>
-      <p className="text-zinc-400 mb-6">
+      <p className="text-[#94a3b8] mb-6">
         EXITLENS answers one question: <b className="text-zinc-200">how much money can actually exit this token without destroying its price?</b>
         The score is a transparent, rule-based model over CoinGecko onchain data (GeckoTerminal). Every component is shown on the token page — nothing is a black box.
       </p>
 
-      <section className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-5 mb-5">
+      <section className="rounded-xl border border-[#334155] bg-[#222735]/60 p-5 mb-5">
         <h2 className="font-semibold mb-3">Exitability Score (0–100)</h2>
         <p className="text-sm text-zinc-300 mb-3">Score = Σ wᵢ·sᵢ, each sᵢ normalized to 0–100. Weights are stated hypotheses to validate, not a proven financial-risk model.</p>
         <table className="w-full text-sm">
@@ -22,7 +22,7 @@ export default function Methodology() {
         </table>
       </section>
 
-      <section className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-5 mb-5">
+      <section className="rounded-xl border border-[#334155] bg-[#222735]/60 p-5 mb-5">
         <h2 className="font-semibold mb-3">Exit simulation</h2>
         <p className="text-sm text-zinc-300">
           Using a constant-product (x·y=k) approximation on the primary pool&apos;s reserve, we compute the price impact of a sell of size s as

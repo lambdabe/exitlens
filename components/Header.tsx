@@ -4,16 +4,16 @@ import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
 
 export function Header() {
   return (
-    <header className="border-b border-zinc-800/80 sticky top-0 z-40 bg-[#0a0b10]/90 backdrop-blur">
-      <div className="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between">
-        <a href="/" className="font-bold tracking-tight text-lg">
-          EXIT<span className="text-emerald-400">LENS</span>
-          <span className="ml-3 text-[10px] uppercase tracking-widest text-zinc-500 font-medium hidden sm:inline">Solana exit analytics</span>
+    <header className="sticky top-0 z-40 bg-[#0f172a]/95 backdrop-blur border-b border-[#334155]">
+      <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+        <a href="/" className="font-bold tracking-tight text-lg flex items-center gap-3">
+          <span className="w-7 h-7 rounded-lg bg-[#f59e0b] text-[#0f172a] flex items-center justify-center font-black text-sm">X</span>
+          EXIT<span className="text-[#f59e0b] -ml-2">LENS</span>
         </a>
-        <nav className="flex items-center gap-5 text-sm">
-          <a href="/" className="text-zinc-400 hover:text-white">Scanner</a>
-          <a href="/wallet" className="text-zinc-400 hover:text-white">My Wallet</a>
-          <a href="/methodology" className="text-zinc-400 hover:text-white">Methodology</a>
+        <nav className="flex items-center gap-6 text-sm">
+          <a href="/" className="text-[#94a3b8] hover:text-[#f59e0b] font-medium transition-colors duration-200">Scanner</a>
+          <a href="/wallet" className="text-[#94a3b8] hover:text-[#f59e0b] font-medium transition-colors duration-200">My Wallet</a>
+          <a href="/methodology" className="text-[#94a3b8] hover:text-[#f59e0b] font-medium transition-colors duration-200">Methodology</a>
           <WalletMultiButton />
         </nav>
       </div>

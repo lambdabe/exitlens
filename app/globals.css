@@ -1,11 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import "@solana/wallet-adapter-react-ui/styles.css";
+:root {
+  color-scheme: dark;
+  --bg: #0f172a;
+  --card: #222735;
+  --muted: #272f42;
+  --muted-fg: #94a3b8;
+  --border: #334155;
+  --primary: #f59e0b;
+  --accent: #8b5cf6;
+  --fg: #f8fafc;
+}
 
-:root { color-scheme: dark; }
+body { background: var(--bg); }
 
-.wallet-adapter-modal-wrapper { background: #13141c !important; }
-.wallet-adapter-button { font-size: 13px !important; background: #10b981 !important; color: #052e16 !important; font-weight: 700 !important; border-radius: 8px !important; }
-.wallet-adapter-button-trigger { background: #1a1b25 !important; color: #e4e4e7 !important; }
+* { font-family: 'Fira Sans', system-ui, sans-serif; }
+code, pre, .mono, table td.tabular-nums, .font-mono { font-family: 'Fira Code', ui-monospace, monospace; }
+
+a, button, [role="button"], select, input[type="submit"] { cursor: pointer; }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px;
+}
+
+/* smooth, subtle interactions */
+a, button, tr, .card { transition: all 200ms ease; }
+
+/* scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0f172a; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+.wallet-adapter-modal-wrapper { background: #222735 !important; }
+.wallet-adapter-button { font-size: 13px !important; background: var(--primary) !important; color: #0f172a !important; font-weight: 700 !important; border-radius: 8px !important; }
+.wallet-adapter-button-trigger { background: var(--card) !important; color: var(--fg) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-[#334155] bg-[#222735]/60 p-5;
+  }
+  .stat-card {
+    @apply rounded-xl border border-[#334155] bg-[#222735]/60 p-4 transition-all duration-200;
+  }
+  .stat-card:hover { @apply border-[#475569] bg-[#272f42]; }
+  .btn-primary {
+    @apply bg-[#f59e0b] text-[#0f172a] font-bold text-sm px-4 py-2 rounded-lg hover:bg-[#fbbf24] disabled:opacity-50 transition-colors duration-200;
+  }
+  .btn-secondary {
+    @apply bg-[#272f42] text-zinc-100 font-semibold text-sm px-4 py-2 rounded-lg hover:bg-[#334155] disabled:opacity-40 transition-colors duration-200 border border-[#334155];
+  }
+  .field {
+    @apply bg-[#1a1f2e] border border-[#334155] rounded-lg px-3 py-2 text-sm text-zinc-100 focus:border-[#f59e0b] transition-colors duration-200;
+  }
+}
