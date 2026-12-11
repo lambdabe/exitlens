@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "@solana/wallet-adapter-react-ui/styles.css";
+
+:root { color-scheme: dark; }
+
+.wallet-adapter-modal-wrapper { background: #13141c !important; }
+.wallet-adapter-button { font-size: 13px !important; background: #10b981 !important; color: #052e16 !important; font-weight: 700 !important; border-radius: 8px !important; }
+.wallet-adapter-button-trigger { background: #1a1b25 !important; color: #e4e4e7 !important; }
