@@ -6,6 +6,8 @@ EXITLENS is a Solana analytics app that scores tokens on **exitability** — how
 
 **Live app:** https://exitlens-ten.vercel.app
 
+![EXITLENS architecture](docs/architecture.svg)
+
 ## Features
 
 1. **Scanner** (`/`) — Solana pools via the CoinGecko Megafilter (filter by age, liquidity, sort by volume / trending), each scored 0–100.
