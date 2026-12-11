@@ -1,7 +1,7 @@
 "use client";
 
 import { useWallet } from "@solana/wallet-adapter-react";
-import { useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { fmtUsd } from "@/lib/exitability";
 
 interface Row {
@@ -15,7 +15,10 @@ function scoreColor(s: number) {
   if (s < 65) return "#fde047"; if (s < 80) return "#34d399"; return "#6ee7b7";
 }
 
-export default function WalletPage() {
+import { useSearchParams } from "next/navigation";
+
+function WalletReport() {
+  const searchParams = useSearchParams();
   const { publicKey } = useWallet();
   const [manual, setManual] = useState("");
   const [addr, setAddr] = useState<string | null>(null);
@@ -23,6 +26,7 @@ export default function WalletPage() {
   const [totalUsd, setTotalUsd] = useState(0);
   const [msg, setMsg] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const autoRan = useRef(false);
 
   const analyze = async (address: string) => {
     setLoading(true); setMsg(null); setRows(null); setAddr(address);
@@ -34,6 +38,12 @@ export default function WalletPage() {
     } catch (e: any) { setMsg(e.message); }
     setLoading(false);
   };
+
+  // Auto-analyze when ?address= is provided (demo / deep-link support).
+  useEffect(() => {
+    const q = searchParams.get("address");
+    if (q && q.length >= 32 && !autoRan.current) { autoRan.current = true; analyze(q.trim()); }
+  }, [searchParams]);
 
   const fragile = rows?.filter((r) => r.usd > 1 && r.liquidatablePct < 50) ?? [];
 
@@ -117,5 +127,13 @@ export default function WalletPage() {
         </>
       )}
     </div>
+  );
+}
+
+export default function WalletPage() {
+  return (
+    <Suspense fallback={<div className="text-zinc-500 py-10 text-center">Loading…</div>}>
+      <WalletReport />
+    </Suspense>
   );
 }

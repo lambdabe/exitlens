@@ -138,9 +138,10 @@ export async function walletBalances(address: string): Promise<WalletHolding[]> 
   );
   const attrs = data.data.attributes;
   const balances = attrs.balances ?? [];
+  const NATIVE_SOL = "So11111111111111111111111111111111111111112";
   return balances
     .map((b: any) => ({
-      tokenAddress: b.token_address ?? b.address ?? "",
+      tokenAddress: b.token_address ?? (b.token_type === "native" ? NATIVE_SOL : b.address ?? ""),
       symbol: b.symbol ?? "?",
       name: b.name ?? "",
       image: b.image_url ?? b.image_small_url ?? null,
